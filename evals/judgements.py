@@ -122,6 +122,7 @@ def line_problems(line) -> list:
     for key in ("rubric_sha256", "judge_config_sha256"):
         if not isinstance(line.get(key), str) or not _HEX64.fullmatch(line[key]):
             problems.append(f"{key} must be 64 lowercase hex digits")
+    # attempt and status_rule are optional so lines written before they were stored still validate.
     if "attempt" in line and (type(line["attempt"]) is not int or line["attempt"] not in (1, 2)):
         problems.append("attempt must be 1 or 2")
     if "status_rule" in line and (not isinstance(line["status_rule"], str) or line["status_rule"] not in STATUS_RULES):
